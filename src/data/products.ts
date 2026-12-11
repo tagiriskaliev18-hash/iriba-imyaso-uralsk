@@ -65,13 +65,12 @@ export interface DishProduct {
   recipe: DishRecipe;
 }
 
-export interface ComboSet {
+export interface StoreHighlight {
   id: string;
-  name: string;
-  price: number;
-  itemsSummary: string;
   tag: string;
-  image: string;
+  title: string;
+  summary: string;
+  ctaLabel: string;
 }
 
 export const SHOP_INFO = {
@@ -728,30 +727,30 @@ export const DISHES: DishProduct[] = [
   },
 ];
 
-export const COMBO_SETS: ComboSet[] = [
+export const STORE_HIGHLIGHTS: StoreHighlight[] = [
   {
-    id: 'set-uralsk-seafood',
-    name: 'Сет «Вокзальный хит»',
-    price: 11900,
-    itemsSummary: 'Стрипсы сёмги (500 г), котлеты из горбуши, гёдза с рыбой (12 шт.) и филе минтая',
-    tag: 'Выгодный набор',
-    image: '/images/set-1.jpg',
+    id: 'uralsk-nobilling',
+    tag: 'Без предоплаты',
+    title: 'Бронь в Direct и WhatsApp при получении',
+    summary:
+      'Выбирайте свежую рыбу, икру и рыбные полуфабрикаты на витрине в Уральске и оплачивайте заказ только после получения.',
+    ctaLabel: 'Написать в WhatsApp без предоплаты',
   },
   {
-    id: 'set-uralsk-caviar',
-    name: 'Сет «Праздничный Уральск»',
-    price: 14800,
-    itemsSummary: 'Икра горбуши (100 г), стрипсы сёмги, сельдь «Матиас» и гёдза с морепродуктами',
-    tag: 'К дастархану',
-    image: '/images/set-2.jpg',
+    id: 'uralsk-wholesale',
+    tag: 'Скидки от 2 кг',
+    title: 'Выгодные цены от 2 кг и мелкий опт',
+    summary:
+      'Специальные цены для семейных закупок от 2 кг (рыба и деликатесы) и оптовые условия от 4 тушек с нашей витрины у ЖД Вокзала.',
+    ctaLabel: 'Узнать оптовую цену',
   },
   {
-    id: 'set-uralsk-kids',
-    name: 'Сет «Быстрый ужин без костей»',
-    price: 12400,
-    itemsSummary: 'Фиш-кейки с брокколи и сыром, котлеты горбуша, кубики минтая и гёдза с кимчи',
-    tag: 'Для детей и семьи',
-    image: '/images/set-3.jpg',
+    id: 'uralsk-fresh',
+    tag: '2 привоза в неделю',
+    title: 'Актуальные позиции по витрине',
+    summary:
+      'Акционная мойва 2 650 ₸/кг, икра горбуши 9 700 ₸, стрипсы сёмги 5 130 ₸/кг и котлеты из 100% филе горбуши без льда.',
+    ctaLabel: 'Уточнить свежий привоз',
   },
 ];
 

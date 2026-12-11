@@ -18,10 +18,10 @@ import {
 } from 'lucide-react';
 import {
   buildWhatsAppInquiryUrl,
-  COMBO_SETS,
   DISHES,
   formatTenge,
   SHOP_INFO,
+  STORE_HIGHLIGHTS,
   type DishProduct,
   type ProductCategory,
   type StageKey,
@@ -48,7 +48,7 @@ export const App: React.FC = () => {
     window.__ready = true;
     const prefetchTimer = window.setTimeout(preloadAinusha3DAssets, 700);
     const params = new URLSearchParams(window.location.search);
-    if (params.get('reduced') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (params.get('reduced') === '1') {
       setReducedMotion(true);
     }
     const qDish = params.get('3d');
@@ -63,6 +63,13 @@ export const App: React.FC = () => {
     }
     return () => window.clearTimeout(prefetchTimer);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = active3dDish ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [active3dDish]);
 
   const visibleDishes = useMemo(
     () => (filter === 'all' ? DISHES : DISHES.filter((d) => d.category === filter)),
@@ -107,7 +114,7 @@ export const App: React.FC = () => {
           <nav className="header-nav" aria-label="Навигация">
             <a href="#menu">Каталог</a>
             <a href="#recipes">Рецепты</a>
-            <a href="#sets">Сеты</a>
+            <a href="#offers">Условия</a>
             <a href="#about">О магазине</a>
             <a href="#visit">На карте</a>
           </nav>
@@ -123,35 +130,28 @@ export const App: React.FC = () => {
         <section className="hero-section">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <div className="halal-chip">
-                <Fish size={15} strokeWidth={2.1} />
+              <div className="hero-kicker">
                 <span>
                   {SHOP_INFO.halalBadge} · {SHOP_INFO.city}
                 </span>
               </div>
 
-              <h1 className="hero-title">
-                Свежая рыба, икра и полуфабрикаты <span className="brand-red">без предоплаты</span>
-              </h1>
+              <h1 className="hero-title">Свежая рыба, икра и полуфабрикаты без предоплаты</h1>
 
               <p className="hero-lead">
                 Более 45 видов рыбы и деликатесов у ЖД Вокзала Уральска (ул. Курмангазы, 208): стрипсы сёмги, икра
                 горбуши, котлеты из 100% филе горбуши, гёдза и фиш-кейки. Нажмите «Готовить в 3D» — увидите каждый
-                шаг от пачки до подачи на стол!
+                шаг от пачки до подачи на стол.
               </p>
 
               <div className="hero-actions">
-                <button type="button" className="btn-primary btn-hero-cook" onClick={() => scrollToSection('menu')}>
+                <button type="button" className="btn-primary btn-hero-cook" onClick={() => openDishIn3D(DISHES[0])}>
                   <Flame size={18} />
                   <span>Готовить в 3D</span>
                 </button>
-                <button type="button" className="btn-secondary" onClick={() => scrollToSection('recipes')}>
-                  <BookOpen size={17} />
-                  <span>Рецепты</span>
-                </button>
-                <button type="button" className="btn-secondary" onClick={() => scrollToSection('visit')}>
-                  <MapPin size={17} />
-                  <span>На карте</span>
+                <button type="button" className="btn-secondary" onClick={() => scrollToSection('menu')}>
+                  <Fish size={17} />
+                  <span>Открыть витрину</span>
                 </button>
               </div>
 
@@ -328,7 +328,7 @@ export const App: React.FC = () => {
               ))}
             </div>
 
-            <div className="recipe-showcase">
+            <div key={selectedRecipeDish.id} className="recipe-showcase">
               <div className="recipe-media-col">
                 <div className="recipe-photo-box">
                   <img
@@ -402,13 +402,13 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        <section id="sets" className="sets-section">
+        <section id="offers" className="sets-section">
           <div className="wrap">
             <div className="section-head">
               <div>
-                <h2>Выгодные наборы к столу</h2>
+                <h2>Условия заказа и актуальные цены</h2>
                 <p className="section-lead">
-                  Популярные подборки из {SHOP_INFO.handle} — бронируйте в Direct или WhatsApp без предоплаты.
+                  Честные условия из нашего Instagram {SHOP_INFO.handle} — без предоплаты и вымышленных сетов.
                 </p>
               </div>
               <div className="loyalty-banner">
@@ -417,35 +417,21 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="sets-grid">
-              {COMBO_SETS.map((set) => (
-                <article key={set.id} className="set-card">
-                  <div className="set-photo-frame">
-                    <img
-                      src={assetUrl(set.image)}
-                      alt={`${set.name} — И Рыба И Мясо Уральск`}
-                      loading="lazy"
-                      width={1024}
-                      height={768}
-                    />
-                    <span className="set-tag">{set.tag}</span>
-                  </div>
-                  <div className="set-card-body">
-                    <div className="set-top">
-                      <h3>{set.name}</h3>
-                      <strong className="set-price">{formatTenge(set.price)}</strong>
-                    </div>
-                    <p>{set.itemsSummary}</p>
-                    <a
-                      href={`${SHOP_INFO.links.whatsapp}?text=${encodeURIComponent(`Здравствуйте! Хочу забронировать без предоплаты набор «${set.name}» (${formatTenge(set.price)}).`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="set-link"
-                    >
-                      <span>Бронь в WhatsApp без предоплаты</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  </div>
+            <div className="offers-grid">
+              {STORE_HIGHLIGHTS.map((item) => (
+                <article key={item.id} className="offer-card">
+                  <span className="offer-tag">{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <a
+                    href={`${SHOP_INFO.links.whatsapp}?text=${encodeURIComponent(`Здравствуйте! Пишу с сайта «И Рыба И Мясо» (Уральск). Подскажите по предложению: ${item.title}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="set-link"
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <ExternalLink size={14} />
+                  </a>
                 </article>
               ))}
             </div>
@@ -498,7 +484,7 @@ export const App: React.FC = () => {
                 <a
                   href={SHOP_INFO.sisterShop.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="direction-phone"
                 >
                   <ExternalLink size={15} />
@@ -553,7 +539,7 @@ export const App: React.FC = () => {
                       <span>Официальный Instagram</span>
                     </dt>
                     <dd>
-                      <a href={SHOP_INFO.links.instagram} target="_blank" rel="noreferrer" className="contact-ig-link">
+                      <a href={SHOP_INFO.links.instagram} target="_blank" rel="noopener noreferrer" className="contact-ig-link">
                         {SHOP_INFO.handle} ({SHOP_INFO.followers} подписчиков)
                       </a>
                     </dd>
@@ -561,15 +547,15 @@ export const App: React.FC = () => {
                 </dl>
 
                 <div className="visit-buttons">
-                  <a href={SHOP_INFO.links.twoGis} target="_blank" rel="noreferrer" className="btn-primary">
+                  <a href={SHOP_INFO.links.twoGis} target="_blank" rel="noopener noreferrer" className="btn-primary">
                     <MapPin size={16} />
                     <span>Открыть в 2ГИС</span>
                   </a>
-                  <a href={SHOP_INFO.links.yandexMaps} target="_blank" rel="noreferrer" className="btn-secondary">
+                  <a href={SHOP_INFO.links.yandexMaps} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                     <span>Яндекс Карты</span>
                     <ExternalLink size={15} />
                   </a>
-                  <a href={buildWhatsAppInquiryUrl()} target="_blank" rel="noreferrer" className="btn-whatsapp-solid">
+                  <a href={buildWhatsAppInquiryUrl()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp-solid">
                     <MessageCircle size={16} />
                     <span>Написать в WhatsApp</span>
                   </a>
@@ -588,7 +574,7 @@ export const App: React.FC = () => {
           <p>
             {SHOP_INFO.legalSeller} · {SHOP_INFO.address}
           </p>
-          <a href={SHOP_INFO.links.instagram} target="_blank" rel="noreferrer" className="footer-ig">
+          <a href={SHOP_INFO.links.instagram} target="_blank" rel="noopener noreferrer" className="footer-ig">
             <Instagram size={16} />
             <span>{SHOP_INFO.handle}</span>
           </a>

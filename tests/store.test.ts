@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildWhatsAppDishOrderUrl,
-  COMBO_SETS,
   DISHES,
   formatTenge,
   SHOP_INFO,
+  STORE_HIGHLIGHTS,
 } from '../src/data/products';
 import { getCookTargets, getPlatedTargets } from '../src/scene/CookingDirector';
 
@@ -20,9 +20,9 @@ function minPairDistXZ(pts: Array<{ x: number; z: number }>) {
 }
 
 describe('I Riba I Myaso Uralsk 3D market catalog & layout', () => {
-  it('contains all 8 real Uralsk seafood products & 3 sets', () => {
+  it('contains all 8 real Uralsk seafood products & real shop highlights', () => {
     expect(DISHES).toHaveLength(8);
-    expect(COMBO_SETS).toHaveLength(3);
+    expect(STORE_HIGHLIGHTS).toHaveLength(3);
     for (const d of DISHES) {
       expect(d.price).toBeGreaterThan(0);
       expect(d.recipe.steps).toHaveLength(4);
