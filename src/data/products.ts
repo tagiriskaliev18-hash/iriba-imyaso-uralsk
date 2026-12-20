@@ -8,7 +8,7 @@ export type DishId =
   | 'seld-matias'
   | 'moyva';
 
-export type ProductCategory = 'fish_caviar' | 'fish_craft';
+export type ProductCategory = 'fish' | 'caviar' | 'prepared';
 export type CookMethod = 'boil' | 'steam' | 'skillet' | 'hearth' | 'kazan' | 'board';
 export type StageKey = 'pack' | 'cook' | 'plated';
 
@@ -67,30 +67,23 @@ export interface DishProduct {
 
 export interface StoreHighlight {
   id: string;
-  tag: string;
   title: string;
   summary: string;
-  ctaLabel: string;
 }
 
 export const SHOP_INFO = {
-  brandName: 'И РЫБА И МЯСО',
+  brandName: 'И Рыба И Мясо',
   taglineKz: 'Уральск · Курмангазы, 208',
   handle: '@iribaimyasouralsk',
-  followers: '9 600+',
-  productsCount: '45+ видов',
-  founders: 'Семейный маркет рыбы и деликатесов «И Рыба И Мясо»',
   legalSeller: 'Магазин «И Рыба И Мясо» · Уральск (Орал)',
   city: 'Уральск',
-  address: 'г. Уральск, ул. Курмангазы, 208 (вход с ул. Привокзальная, 100 м от ЖД Вокзала)',
+  address: 'Уральск, ул. Курмангазы, 208',
+  directions: 'Вход с улицы Привокзальной, в 100 м от железнодорожного вокзала.',
+  shortAddress: 'Курмангазы, 208',
   postalCode: '090000',
   lat: 51.226835,
   lng: 51.370857,
-  hours: 'Ежедневно без выходных: 10:00–17:00',
-  halalBadge: 'Заказ без предоплаты · Опт от 2 кг',
-  freeDeliveryNote: 'Заказ в Direct и WhatsApp без предоплаты',
-  paymentNote: 'Скидки от 2 кг и на мелкий опт от 4 тушек',
-  loyaltyNote: 'Выгодные цены от 2 кг · Свежие поставки 2 раза в неделю',
+  hours: '10:00–17:00',
   sisterShop: {
     name: 'Море продуктов · Астана',
     handle: '@more_produktovastana',
@@ -102,15 +95,25 @@ export const SHOP_INFO = {
   links: {
     instagram: 'https://www.instagram.com/iribaimyasouralsk',
     whatsapp: 'https://wa.me/77017578268',
-    twoGis: 'https://2gis.kz/oral/geo/70030076177541373',
-    yandexMaps: 'https://yandex.kz/maps/?pt=51.370857,51.226835&z=17&l=map',
+    twoGis: 'https://2gis.kz/uralsk/geo/22800108811796717',
+    yandexMaps: 'https://yandex.kz/maps/ru/org/i_ryba_i_myaso/141602548785/',
   },
+} as const;
+
+export const STOREFRONT = {
+  tagline: 'Семейный магазин в Уральске',
+  lead: 'Стрипсы сёмги, красная икра и рыбные котлеты. Принимаем заказы без предоплаты.',
+  headline: 'и деликатесы',
+  feature: 'stripsy-semgi',
+  alt: 'Обжаренная сёмга с лимоном, укропом и красной икрой',
+  other: 'Полуфабрикаты',
+  offersTitle: 'Как заказать',
 } as const;
 
 export const DISHES: DishProduct[] = [
   {
     id: 'stripsy-semgi',
-    category: 'fish_caviar',
+    category: 'fish',
     name: 'Стрипсы и мясо сёмги',
     shortName: 'Стрипсы сёмги',
     kzName: 'Албырт тілімдері · 5 130 ₸/кг',
@@ -121,9 +124,9 @@ export const DISHES: DishProduct[] = [
     cookTemp: '190 °C',
     cookMethod: 'skillet',
     cookMethodLabel: 'Обжарка на сковороде',
-    tagline: 'Сочные нежные полоски чистой сёмги — идеальны для сковороды, запекания и сливочной пасты.',
-    composition: 'Филе сёмги атлантической свежемороженой без шкуры и костей',
-    image: '/images/stripsy-semgi.jpg',
+    tagline: 'Нарезанное филе без кожи и костей. Быстро обжарьте с чесноком или добавьте в пасту со сливками.',
+    composition: 'Свежемороженое филе атлантической сёмги.',
+    image: '/images/shop/stripsy-semgi.webp',
     pouchColorHex: '#C82829',
     pouchAccentHex: '#117A82',
     pouchWindowBgHex: '#FFFFFF',
@@ -187,7 +190,7 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'ikra-gorbushi',
-    category: 'fish_caviar',
+    category: 'caviar',
     name: 'Икра горбуши зернистая',
     shortName: 'Икра горбуши',
     kzName: 'Горбуша уылдырығы · 9 700 ₸',
@@ -198,9 +201,9 @@ export const DISHES: DishProduct[] = [
     cookTemp: 'Охлажд.',
     cookMethod: 'board',
     cookMethodLabel: 'Холодная сервировка',
-    tagline: 'Нежнейшая икра горбуши малосольного посола — без консервантов и лишней жидкости.',
-    composition: 'Икра горбуши дальневосточной отборная, соль пищевая',
-    image: '/images/ikra-gorbushi.jpg',
+    tagline: 'Малосольная икра с нежной оболочкой. Положите ложку на тёплый блин или на тост со сливочным маслом.',
+    composition: 'Икра дальневосточной горбуши, соль.',
+    image: '/images/shop/ikra-gorbushi.webp',
     pouchColorHex: '#B61D22',
     pouchAccentHex: '#F0B642',
     pouchWindowBgHex: '#FFF6E8',
@@ -264,9 +267,9 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'kotlety-gorbusha',
-    category: 'fish_craft',
+    category: 'prepared',
     name: 'Котлеты из 100% филе горбуши',
-    shortName: 'Котлеты горбуша',
+    shortName: 'Котлеты из горбуши',
     kzName: 'Горбуша филе котлеттері',
     price: 3800,
     weight: '1 кг',
@@ -275,9 +278,9 @@ export const DISHES: DishProduct[] = [
     cookTemp: '185 °C',
     cookMethod: 'skillet',
     cookMethodLabel: 'Жарка без разморозки',
-    tagline: 'Сочные рыбные котлеты из чистого рубленого филе горбуши в воздушной хрустящей корочке.',
-    composition: 'Филе горбуши 100%, лук репчатый, хрустящий кляр, специи',
-    image: '/images/kotlety-gorbusha.jpg',
+    tagline: 'Под хрустящей корочкой — кусочки горбуши с луком. Подайте с картофельным пюре или салатом из огурцов.',
+    composition: 'Филе горбуши, репчатый лук, кляр, специи.',
+    image: '/images/shop/kotlety-gorbusha.webp',
     pouchColorHex: '#D85A28',
     pouchAccentHex: '#117A82',
     pouchWindowBgHex: '#FFFFFF',
@@ -341,20 +344,20 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'gyoza',
-    category: 'fish_craft',
+    category: 'prepared',
     name: 'Гёдза с горбушей и кальмаром',
-    shortName: 'Гёдза с рыбой',
+    shortName: 'Гёдза с горбушей',
     kzName: 'Азия гёдзалары · 12 дана',
     price: 1700,
     weight: '360 г',
-    piecesNote: '12 шт (горбуша / кимчи)',
+    piecesNote: '12 шт. с кимчи',
     cookTime: '7 мин',
     cookTemp: '190 °C',
     cookMethod: 'skillet',
     cookMethodLabel: 'Жарка-выпаривание в сковороде',
-    tagline: 'Японские полумесяцы в ультратонком тесте — снизу хрустящая корочка, сверху нежный пар.',
-    composition: 'Горбуша / кальмар с пикантной кимчи, имбирь, тонкое пшеничное тесто',
-    image: '/images/gyoza.jpg',
+    tagline: 'В упаковке 12 гёдза. Подрумяньте их на сковороде, а к столу подайте с соевым соусом и зелёным луком.',
+    composition: 'Горбуша, кальмар, кимчи, имбирь, пшеничное тесто.',
+    image: '/images/shop/gyoza.webp',
     pouchColorHex: '#1A2228',
     pouchAccentHex: '#C82829',
     pouchWindowBgHex: '#FFFFFF',
@@ -418,20 +421,20 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'fish-cake',
-    category: 'fish_craft',
+    category: 'prepared',
     name: 'Фиш-кейк с рыбой, брокколи и сыром',
     shortName: 'Фиш-кейк',
     kzName: 'Ірімшік пен брокколи қосылған фиш-кейк',
     price: 3600,
     weight: '1 кг',
-    piecesNote: 'Хит для детей и ЗОЖ',
+    piecesNote: 'С брокколи и сыром',
     cookTime: '14 мин',
     cookTemp: '195 °C',
     cookMethod: 'hearth',
     cookMethodLabel: 'Духовка или аэрогриль',
-    tagline: 'Нежное белое рыбное филе, брокколи и тянущийся сыр внутри золотистой хрустящей крошки.',
-    composition: 'Филе минтая и горбуши, брокколи, сыр моцарелла/чеддер, панировка панко',
-    image: '/images/fish-cake.jpg',
+    tagline: 'Под золотистой панировкой — белая рыба, горбуша и брокколи с тягучим сыром. Хорошо сочетается с лимонным соусом.',
+    composition: 'Филе минтая и горбуши, брокколи, сыр, панировка панко.',
+    image: '/images/shop/fish-cake.webp',
     pouchColorHex: '#117A82',
     pouchAccentHex: '#F0B642',
     pouchWindowBgHex: '#FFFFFF',
@@ -495,8 +498,8 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'file-mintaya',
-    category: 'fish_caviar',
-    name: 'Филе минтая (порционные кубики)',
+    category: 'fish',
+    name: 'Филе минтая в кубиках',
     shortName: 'Филе минтая',
     kzName: 'Минтай филесі · 4 500 ₸/кг',
     price: 4500,
@@ -506,9 +509,9 @@ export const DISHES: DishProduct[] = [
     cookTemp: '185 °C',
     cookMethod: 'skillet',
     cookMethodLabel: 'Жарка или припускание',
-    tagline: 'Белоснежные ровные кубики чистого филе минтая без костей и ледяной глазури — максимум белка.',
-    composition: '100% филе дальневосточного минтая без костей и шкуры, сухая заморозка',
-    image: '/images/file-mintaya.jpg',
+    tagline: 'Филе уже нарезано на порционные кусочки. Добавьте их в рыбный суп или обжарьте до румяной корочки.',
+    composition: 'Филе минтая без кожи и костей, сухая заморозка.',
+    image: '/images/shop/file-mintaya.webp',
     pouchColorHex: '#155C7A',
     pouchAccentHex: '#4ED3E6',
     pouchWindowBgHex: '#FFFFFF',
@@ -572,7 +575,7 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'seld-matias',
-    category: 'fish_caviar',
+    category: 'fish',
     name: 'Сельдь слабосолёная «Матиас»',
     shortName: 'Сельдь Матиас',
     kzName: 'Матиас майшабағы · 3 370 ₸/кг',
@@ -583,9 +586,9 @@ export const DISHES: DishProduct[] = [
     cookTemp: 'Охлажд.',
     cookMethod: 'board',
     cookMethodLabel: 'Закуска с луком и укропом',
-    tagline: 'Тающее слабосолёное филе отборной селёдочки с золотистым луком и ароматным маслом.',
-    composition: 'Сельдь атлантическая слабосолёная (филе), растительное масло, пряности',
-    image: '/images/seld-matias.jpg',
+    tagline: 'Нежное слабосолёное филе для закусок. Попробуйте с горячим картофелем, красным луком и укропом.',
+    composition: 'Филе атлантической сельди, растительное масло, пряности.',
+    image: '/images/shop/seld-matias.webp',
     pouchColorHex: '#254C6C',
     pouchAccentHex: '#F3B844',
     pouchWindowBgHex: '#FFFFFF',
@@ -649,20 +652,20 @@ export const DISHES: DishProduct[] = [
   },
   {
     id: 'moyva',
-    category: 'fish_caviar',
-    name: 'Мойва золотистая свежемороженая',
+    category: 'fish',
+    name: 'Мойва свежемороженая',
     shortName: 'Мойва',
     kzName: 'Алтын мойва · 2 650 ₸/кг',
     price: 2650,
     weight: '1 кг',
-    piecesNote: 'Акция · Крупная отборная',
+    piecesNote: 'Сухая заморозка',
     cookTime: '12 мин',
     cookTemp: '200 °C',
     cookMethod: 'hearth',
     cookMethodLabel: 'Хрустящее запекание на противне',
-    tagline: 'Крупная северная мойва с хрустящей золотой шкуркой — в духовке без запаха и брызг масла.',
-    composition: 'Мойва атлантическая отборная (икряная самочка и самец, сухая заморозка)',
-    image: '/images/moyva.jpg',
+    tagline: 'Целая мойва сухой заморозки. Запеките до золотистой корочки и подайте с дольками лимона.',
+    composition: 'Атлантическая мойва.',
+    image: '/images/shop/moyva.webp',
     pouchColorHex: '#C46A1A',
     pouchAccentHex: '#117A82',
     pouchWindowBgHex: '#FFFFFF',
@@ -729,28 +732,19 @@ export const DISHES: DishProduct[] = [
 
 export const STORE_HIGHLIGHTS: StoreHighlight[] = [
   {
-    id: 'uralsk-nobilling',
-    tag: 'Без предоплаты',
-    title: 'Бронь в Direct и WhatsApp при получении',
-    summary:
-      'Выбирайте свежую рыбу, икру и рыбные полуфабрикаты на витрине в Уральске и оплачивайте заказ только после получения.',
-    ctaLabel: 'Написать в WhatsApp без предоплаты',
+    id: 'reserve',
+    title: 'Как заказать без предоплаты?',
+    summary: 'Добавьте продукты в корзину и отправьте список в WhatsApp. Можно написать и в Instagram. Мы подтвердим наличие и вес, а оплатите вы при получении.',
   },
   {
-    id: 'uralsk-wholesale',
-    tag: 'Скидки от 2 кг',
-    title: 'Выгодные цены от 2 кг и мелкий опт',
-    summary:
-      'Специальные цены для семейных закупок от 2 кг (рыба и деликатесы) и оптовые условия от 4 тушек с нашей витрины у ЖД Вокзала.',
-    ctaLabel: 'Узнать оптовую цену',
+    id: 'discount',
+    title: 'Какие есть скидки?',
+    summary: 'Скидки действуют от 2 кг. Для небольших оптовых заказов от 4 тушек есть отдельные цены. Уточните сумму в переписке до оплаты.',
   },
   {
-    id: 'uralsk-fresh',
-    tag: '2 привоза в неделю',
-    title: 'Актуальные позиции по витрине',
-    summary:
-      'Акционная мойва 2 650 ₸/кг, икра горбуши 9 700 ₸, стрипсы сёмги 5 130 ₸/кг и котлеты из 100% филе горбуши без льда.',
-    ctaLabel: 'Уточнить свежий привоз',
+    id: 'pickup',
+    title: 'Когда можно забрать заказ?',
+    summary: 'Каждый день с 10:00 до 17:00 на Курмангазы, 208. Вход со стороны улицы Привокзальной, рядом с вокзалом.',
   },
 ];
 
@@ -761,7 +755,7 @@ export function formatTenge(amount: number): string {
 }
 
 export function buildWhatsAppDishOrderUrl(dish: DishProduct): string {
-  const msg = `Здравствуйте! Пишу с сайта «И Рыба И Мясо» (Уральск). Подскажите, пожалуйста, по наличию без предоплаты: ${dish.name} (${formatTenge(dish.price)}).`;
+  const msg = `Здравствуйте! Подскажите, пожалуйста, есть ли в наличии ${dish.name} (${dish.weight}, ${formatTenge(dish.price)}) в магазине «${SHOP_INFO.brandName}» (${SHOP_INFO.city})?`;
   return `${SHOP_INFO.links.whatsapp}?text=${encodeURIComponent(msg)}`;
 }
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import { ExternalLink, Navigation } from 'lucide-react';
 import { SHOP_INFO } from '../data/products';
 
 /**
@@ -8,7 +7,7 @@ import { SHOP_INFO } from '../data/products';
  */
 export const UralskShopMap: React.FC = () => {
   return (
-    <div className="map-wrapper" aria-label="Карта расположения магазина И Рыба И Мясо в Уральске">
+    <div className="map-wrapper">
       <svg
         className="uralsk-map-svg"
         viewBox="0 0 720 520"
@@ -126,28 +125,9 @@ export const UralskShopMap: React.FC = () => {
           </g>
         </g>
       </svg>
-
-      <div className="map-overlay-card">
-        <div>
-          <span className="map-coords">
-            Уральск · Привокзальный · {SHOP_INFO.lat.toFixed(4)}° N, {SHOP_INFO.lng.toFixed(4)}° E
-          </span>
-          <strong>ул. Курмангазы, 208 (вход с ул. Привокзальная)</strong>
-          <p className="map-landmarks-note">
-            100 м от ЖД Вокзала «Уральск» · Ежедневно 10:00–17:00
-          </p>
-        </div>
-        <div className="map-links">
-          <a href={SHOP_INFO.links.twoGis} target="_blank" rel="noreferrer" className="map-btn-primary">
-            <Navigation size={15} />
-            <span>Маршрут в 2ГИС</span>
-          </a>
-          <a href={SHOP_INFO.links.yandexMaps} target="_blank" rel="noreferrer" className="map-btn-secondary">
-            <span>Яндекс Карты</span>
-            <ExternalLink size={14} />
-          </a>
-        </div>
-      </div>
+      <a className="map-link" href={SHOP_INFO.links.twoGis} target="_blank" rel="noreferrer">
+        <span>Открыть карту в 2ГИС ↗</span>
+      </a>
     </div>
   );
 };
